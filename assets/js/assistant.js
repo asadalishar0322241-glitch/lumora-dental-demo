@@ -52,6 +52,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const isSet = (v) => typeof v === "string" && v.trim() !== "" && !/^\[.*\]$/.test(v.trim());
   const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+  // A "read more" link at the end of an answer: shown in chat, skipped when read aloud.
+  const more = (href, text) => `<a class="lm-more" href="${esc(href)}">${esc(text)}</a>`;
   const phone = () => (isSet(S.phone) ? S.phone : "the clinic");
   const tel = () => link("tel:+" + (S.phoneCountryCode || "1") + S.phone.replace(/\D/g, ""), phone());
   const F = S.finance || {};
@@ -82,12 +84,18 @@
   const hoursHtml = () => "<ul>" + (S.hours || []).map(([d, t]) => `<li><strong>${esc(d)}:</strong> ${esc(t)}</li>`).join("") + "</ul>";
 
   /* ---------- Understanding a message ---------- */
+  // A treatment named in a question ("is whitening safe?", "how long do veneers last?").
+  const TREAT = /filling|crown|implant|root canal|whiten|bleach|veneer|bonding|aligner|invisalign|braces|extraction|pulled|wisdom|denture|bridge|clean|x-?ray|treatment|procedure/;
+  const withTreat = (re) => ({ test: (s) => re.test(s) && TREAT.test(s) });
+  const AFTERCARE = [[/filling/, "filling", "After a filling"], [/extract|pull(ed)?|removal|wisdom/, "extraction", "After an extraction"], [/whiten|bleach/, "whitening", "After teeth whitening"], [/crown|temporar/, "crown", "Crowns & temporary restorations"], [/root canal/, "root-canal", "After root canal treatment"], [/clean/, "cleaning", "After a deep cleaning"]];
   const DENTAL = /tooth|teeth|dental|dentist|smile|gum|mouth|jaw|clinic|lumora|appointment|implant|crown|whiten|aligner|brace|veneer|filling|cleaning|treatment|insurance/;
   const OFF_TOPIC = /\b(flight|hotel|restaurant|pizza|burger|food|eat out|movie|cinema|ticket|uber|taxi|weather|football|cricket|song|music|recipe|website|web site|app|software|code|program|homework|essay|bitcoin|crypto|stock|shopping|clothes|loan|job)\b/;
   const INTENTS = [
     ["severe", 10, [/(can'?t|cannot|hard to|trouble|difficulty) (breathe|breathing|swallow|swallowing)/, /bleeding (that )?(won'?t|will not|doesn'?t|does not) stop/, /swell\w*.*\b(eye|breath|swallow)/, /(fever|temperature).*swell|swell.*(fever|temperature)/, /(serious|bad|major) (face|facial|head) injur/, /broken jaw|jaw (is )?broken/]],
     ["meds", 6, [/medicine|medication|antibiotic|pain ?killer|ibuprofen|paracetamol|acetaminophen|tylenol|advil|amoxicillin|dosage|\bdose\b|prescri|what should i take/]],
     ["emergency", 4, [/emergenc/, /urgent/, /tooth ?ache|\bpain\b|hurts?|hurting|\baches?\b|aching/, /broken|chipped|cracked|knocked[- ]?out|fell out|lost (a |my )?(filling|crown)/, /swollen|swelling|abscess|bleeding|infection/]],
+    ["aftercare", 6, [/after ?care/, /after (a |an |my |the |getting |having )?(filling|extraction|tooth (removal|extraction)|tooth (was )?pulled|wisdom tooth|whitening|crown|root canal|deep clean|cleaning|implant)/]],
+    ["treatq", 5, [withTreat(/\bsafe\b|side effects?|\brisks?\b/), withTreat(/how long (does|do|will|is|are|would|until)|how many (visits|appointments|sessions)|\blast(s)?\b/), withTreat(/(does|will|would) (it|this|that) hurt|\bpainful\b|is it pain/), withTreat(/recover|heal/)]],
     ["cancel", 6, [/(cancel|reschedul\w*|change|move) (my |an |the )?(appointment|booking|visit)/, /reschedul/]],
     ["book", 3, [/\b(book|booking|appointment|schedule|reserve)\b/, /see (a|the) (dentist|doctor)/]],
     ["membership", 5, [/membership|member plan|subscription|no insurance|without insurance|uninsured|(don'?t|do not) have (dental )?insurance/]],
@@ -98,7 +106,7 @@
     ["forms", 4, [/\bforms?\b|paperwork|registration|medical history|consent/]],
     ["anxiety", 4, [/nervous|anxious|anxiety|scared|afraid|\bfear|phobia/]],
     ["kids", 3, [/\bkids?\b|child|children|baby|toddler|teen|family|my son|my daughter/]],
-    ["dentists", 3, [/dentists?\b|doctors?\b|\bdr\b|\bteam\b|staff|who (will|would) (see|treat)/, /elena|marsh|daniel|okafor|priya|raman/, /spanish|french|hindi|tamil|languages?/]],
+    ["dentists", 3, [/dentists?\b|doctors?\b|\bdr\b|\bteam\b|staff|who (will|would) (see|treat)/, /elena|marsh|daniel|okafor|priya|raman/, /spanish|french|hindi|tamil|languages?|\bspeaks?\b/]],
     ["hours", 3, [/\bhours?\b|\bopen\b|opening|closing|\bclose\b|closed|timings?|when are you|sunday|saturday|weekend|weekday|right now|today/]],
     ["location", 3, [/where|address|located|location|directions?|parking|\bpark\b|subway|train|grand central|\bmap\b|find you|wheelchair|accessib|step[- ]free|elevator|floor/]],
     ["contact", 3, [/\bphone\b|\bcall\b|\bnumber\b|e-?mail|contact|reach you|(human|person|someone|receptionist)|whatsapp/]],
@@ -125,7 +133,7 @@
     unknown: () => ({ html: `Sorry, I don't have that information on this website. Please call us on ${tel()} and our team will help.`, chips: ["Book an appointment", "Our services", "Contact details"] }),
     severe: () => ({ html: `<strong>This may need urgent medical care.</strong> Call <a href="tel:911">911</a> or go to the nearest hospital emergency department now. Do not wait for a dental appointment.`, chips: [] }),
     meds: () => ({ html: `Sorry, I can't give medical or medication advice. For pain or another urgent problem, please call us on ${tel()} so a dentist can advise you. If you have trouble breathing or swallowing, call <a href="tel:911">911</a>.`, chips: ["Dental emergency", "Opening hours"] }),
-    emergency: () => ({ html: `For dental pain, a broken tooth or another urgent problem, please <strong>call ${tel()}</strong> as early in the day as you can. We keep time aside every day for urgent problems. Swelling that affects breathing, swallowing or your eye needs <a href="tel:911">911</a> or a hospital straight away. ${link("/services/emergency-dentistry/", "What to do until you see us")}`, chips: ["Opening hours", "Directions"] }),
+    emergency: () => ({ html: `For dental pain, a broken tooth or another urgent problem, please <strong>call ${tel()}</strong> as early in the day as you can. We keep time aside every day for urgent problems. Swelling that affects breathing, swallowing or your eye needs <a href="tel:911">911</a> or a hospital straight away. ${more("/services/emergency-dentistry/", "What to do until you see us")}`, chips: ["Opening hours", "Directions"] }),
     cancel: () => ({ html: `${esc(S.patient.cancellationPolicy)} To change or cancel, please call ${tel()}${isSet(S.email) ? ` or email ${link("mailto:" + S.email, S.email)}` : ""}.`, chips: ["Opening hours"] }),
     hours: (t) => {
       const m = t.match(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/);
@@ -139,48 +147,67 @@
     location: (t) => {
       const a = S.address, d = S.directions || {};
       let extra = /park/.test(t) ? d.parking : /subway|train|grand central|transit/.test(t) ? d.transit : /wheelchair|accessib|step|elevator|floor/.test(t) ? d.accessibility : d.landmarks;
-      return { html: `We're at <strong>${esc(a.street)}, ${esc(a.city)}, ${esc(a.region)} ${esc(a.postcode)}</strong>. ${esc(extra || "")} ${link("/locations/", "Map & directions")}`, chips: ["Parking", "Opening hours"] };
+      return { html: `We're at <strong>${esc(a.street)}, ${esc(a.city)}, ${esc(a.region)} ${esc(a.postcode)}</strong>. ${esc(extra || "")} ${more("/locations/", "Map & directions")}`, chips: ["Parking", "Opening hours"] };
     },
-    contact: () => ({ html: `Phone: ${tel()}<br>Email: ${isSet(S.email) ? link("mailto:" + S.email, S.email) : "see our contact page"}<br>${link("/contact/", "Send us a message")}`, chips: ["Opening hours", "Book an appointment"] }),
+    contact: () => ({ html: `Phone: ${tel()}<br>Email: ${isSet(S.email) ? link("mailto:" + S.email, S.email) : "see our contact page"}<br>${more("/contact/", "Send us a message")}`, chips: ["Opening hours", "Book an appointment"] }),
     price: (t) => {
-      if (/veneer/.test(t)) return { html: `Porcelain veneers start from <strong>$1,200 per tooth</strong>. You'll get a written estimate before any treatment begins. ${link("/insurance/", "All prices")}`, chips: ["Book a consultation", "Payment options"] };
+      if (/veneer/.test(t)) return { html: `Porcelain veneers start from <strong>$1,200 per tooth</strong>. You'll get a written estimate before any treatment begins. ${more("/insurance/", "All prices")}`, chips: ["Book a consultation", "Payment options"] };
       if (/bonding/.test(t)) return { html: `The price of composite bonding isn't listed on our website. We'll give you a written estimate at your consultation, or call ${tel()}.`, chips: ["Book a consultation"] };
       const hit = PRICE_KEYS.find(([re]) => re.test(t)), p = hit && price(hit[1]);
-      if (p) return { html: `<strong>${esc(p.item)}:</strong> ${esc(p.price)}. ${esc(p.note)}. You'll get a written estimate before treatment. ${link("/insurance/", "All prices")}`, chips: ["Insurance", "Payment options", "Book an appointment"] };
-      return { html: `Guide prices:<ul>${(F.prices || []).map((x) => `<li>${esc(x.item)}: <strong>${esc(x.price)}</strong></li>`).join("")}</ul>${link("/insurance/", "Insurance & pricing")}`, chips: ["Insurance", "Payment options", "Membership plans"] };
+      if (p) return { html: `<strong>${esc(p.item)}:</strong> ${esc(p.price)}. ${esc(p.note)}. You'll get a written estimate before treatment. ${more("/insurance/", "All prices")}`, chips: ["Insurance", "Payment options", "Book an appointment"] };
+      // A treatment we don't list a price for ("how much is a root canal?"): say so, don't show unrelated prices.
+      const named = t.match(/root canals?|bridges?|dentures?|extractions?|wisdom tooth|night guards?|sports guards?|deep clean\w*|gum treatment/), svc = SERVICES.find((s) => s.key.test(t));
+      if (named || svc) return { html: `Our website doesn't list a price for ${esc(named ? named[0] : svc.name.toLowerCase())}. You'll get a written estimate at your consultation, before any treatment, or you can call ${tel()} to ask. ${more("/insurance/", "Guide prices")}`, chips: ["Book a consultation", "Insurance", "Payment options"] };
+      return { html: `Guide prices:<ul>${(F.prices || []).map((x) => `<li>${esc(x.item)}: <strong>${esc(x.price)}</strong></li>`).join("")}</ul>${more("/insurance/", "Insurance & pricing")}`, chips: ["Insurance", "Payment options", "Membership plans"] };
     },
     insurance: (t) => {
       let html = esc(F.insuranceNote || "");
       if (/delta|aetna|cigna|metlife|guardian|united/.test(t)) html += ` I can't confirm a specific insurer here, so please call ${tel()} with your plan details.`;
       if (/whiten|veneer|bonding|cosmetic/.test(t)) html += " Purely cosmetic treatment is often not covered, but plans vary.";
-      return { html: `${html} ${link("/insurance/", "Insurance & pricing")}`, chips: ["Membership plans", "Payment options", "Prices"] };
+      return { html: `${html} ${more("/insurance/", "Insurance & pricing")}`, chips: ["Membership plans", "Payment options", "Prices"] };
     },
     payment: () => {
       const fin = F.financing && F.financing.offered ? ` <strong>Financing:</strong> ${esc(F.financing.summary)}` : "";
-      return { html: `We accept ${esc((F.paymentMethods || []).join(", "))}. ${esc(F.paymentPlans || "")}${fin} ${link("/insurance/#financing", "Payment & financing")}`, chips: ["Membership plans", "Prices"] };
+      return { html: `We accept ${esc((F.paymentMethods || []).join(", "))}. ${esc(F.paymentPlans || "")}${fin} ${more("/insurance/#financing", "Payment & financing")}`, chips: ["Membership plans", "Prices"] };
     },
     membership: () => {
       const m = F.membership;
       if (!m || !m.offered) return R.unknown();
-      return { html: `No insurance? Our membership plans:<ul>${m.plans.map((p) => `<li><strong>${esc(p.name)}</strong>, ${esc(p.price)}: ${esc(p.includes.join(", "))}</li>`).join("")}</ul>${link("/insurance/#membership", "Membership details")}`, chips: ["Book an appointment", "Payment options"] };
+      return { html: `No insurance? Our membership plans:<ul>${m.plans.map((p) => `<li><strong>${esc(p.name)}</strong>, ${esc(p.price)}: ${esc(p.includes.join(", "))}</li>`).join("")}</ul>${more("/insurance/#membership", "Membership details")}`, chips: ["Book an appointment", "Payment options"] };
     },
-    newpt: () => ({ html: `Welcome! New patients are welcome. Please bring photo ID, your insurance details if you have them, a list of medications and allergies, and your completed patient forms. Arrive a few minutes early to check in. ${link("/patients/new-patients/", "New patient guide")}`, chips: ["Patient forms", "Book an appointment"] }),
+    newpt: () => ({ html: `Welcome! New patients are welcome. Please bring photo ID, your insurance details if you have them, a list of medications and allergies, and your completed patient forms. Arrive a few minutes early to check in. ${more("/patients/new-patients/", "New patient guide")}`, chips: ["Patient forms", "Book an appointment"] }),
     forms: () => ({ html: `You can print our forms and bring them to your visit, or fill them in at reception:<ul>${S.patient.forms.map((f) => `<li>${link(f.url, f.name)}</li>`).join("")}</ul>Please don't email forms, as they contain health information.`, chips: ["Book an appointment"] }),
-    anxiety: () => ({ html: `You're not alone, and we'll take things at a pace that suits you. Just tell us when you book. Dr. Daniel Okafor and Dr. Priya Raman are known for taking extra time with nervous patients. ${link("/patients/new-patients/", "What to expect")}`, chips: ["Book an appointment", "Our dentists"] }),
+    anxiety: () => ({ html: `You're not alone, and we'll take things at a pace that suits you. Just tell us when you book. Dr. Daniel Okafor and Dr. Priya Raman are known for taking extra time with nervous patients. ${more("/patients/new-patients/", "What to expect")}`, chips: ["Book an appointment", "Our dentists"] }),
     kids: () => ({ html: `Yes, we see patients of all ages. ${link("/dentists/priya-raman/", "Dr. Priya Raman")} looks after families and children with a gentle approach. Our Child Care membership (under 14) is $25/month.`, chips: ["Book an appointment", "Membership plans"] }),
     dentists: (t) => {
       const lang = t.match(/spanish|french|hindi|tamil/);
       const one = DENTISTS.find((d) => d.key.test(t)) || (lang && DENTISTS.find((d) => d.line.toLowerCase().includes(lang[0])));
-      if (one) return { html: `<strong>${esc(one.name)}</strong>, ${esc(one.role)}. ${esc(one.line)} ${link(one.url, "Full profile")}`, chips: ["Book an appointment", "Our dentists"] };
+      if (one) {
+        const when = /availab|schedule|which days?|what days?|\bwork(s|ing)? on\b|\bin on\b/.test(t) ? ` Each dentist's working days aren't listed on our website. When you request an appointment, mention ${esc(one.name)} and our team will check.` : "";
+        return { html: `<strong>${esc(one.name)}</strong>, ${esc(one.role)}. ${esc(one.line)}${when} ${more(one.url, "Full profile")}`, chips: ["Book an appointment", "Our dentists"] };
+      }
+      if (/speak|language/.test(t)) return { html: `Our dentists speak English, Spanish, French, Hindi and Tamil. That's all the languages listed on our website, so for any other language please call ${tel()} to ask.`, chips: ["Our dentists", "Book an appointment"] };
       return { html: `Our dentists:<ul>${DENTISTS.map((d) => `<li>${link(d.url, d.name)}, ${esc(d.role)}</li>`).join("")}</ul>`, chips: ["Dr. Elena Marsh", "Dr. Daniel Okafor", "Dr. Priya Raman"] };
     },
     service: (t) => {
+      // "Do you do whitening, and how much?": the price is the part they want.
+      if (/\b(price|prices|cost|costs|how much|fees?)\b/.test(t)) return R.price(t);
       const one = SERVICES.find((s) => s.key.test(t));
-      if (one) return { html: `Yes. <strong>${esc(one.name)}:</strong> ${esc(one.line)} ${link(one.url, "Learn more")}`, chips: ["Prices", "Book an appointment"] };
+      // Only say "Yes" when they asked whether we offer it.
+      const offer = /\b(do|can|does) (you|the clinic|lumora)\b|\b(offer|provide)\b|\bis there\b/.test(t);
+      if (one) return { html: `${offer ? "Yes. " : ""}<strong>${esc(one.name)}:</strong> ${esc(one.line)} ${more(one.url, "Learn more")}`, chips: ["Prices", "Book an appointment"] };
       // Asked about a specific treatment we don't list ("do you do botox?"): say so, don't guess.
       const asked = t.match(/do you (?:do|offer|have|provide)\s+(?:an?\s+)?([a-z][a-z -]{2,30}?)\??$/);
       if (asked && !/^(services?|treatments?|anything)$/.test(asked[1])) return { html: `Sorry, I couldn't find "${esc(asked[1])}" on our website. Please call ${tel()} to ask. Here's what we offer:<ul>${SERVICES.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}<li>${link("/services/emergency-dentistry/", "Emergency Care")}</li></ul>`, chips: ["Book an appointment", "Prices"] };
       return { html: `We offer:<ul>${SERVICES.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}<li>${link("/services/emergency-dentistry/", "Emergency Care")}</li></ul>`, chips: ["Prices", "Book an appointment"] };
+    },
+    aftercare: (t) => {
+      const a = AFTERCARE.find(([re]) => re.test(t));
+      return { html: `Our aftercare guide covers this: ${link("/resources/aftercare/" + (a ? "#" + a[1] : ""), a ? a[2] : "Aftercare instructions")}. I can't give personal medical advice here. If you have severe pain, swelling or bleeding that won't stop, please call ${tel()}, or <a href="tel:911">911</a> if you have trouble breathing or swallowing.`, chips: ["Dental emergency", "Contact details"] };
+    },
+    treatq: (t) => {
+      const one = SERVICES.find((s) => s.key.test(t));
+      return { html: `I can't give treatment advice in this chat. A dentist will explain what to expect, including comfort, timing and results, at your consultation.${one ? ` You can read more about ${link(one.url, one.name)}.` : ""} To ask before then, call ${tel()}.`, chips: ["Book a consultation", "Prices"] };
     },
     bot: () => ({ html: `I'm a demo assistant for ${esc(S.name)}. My answers come from this website only. For anything else, our team is on ${tel()}.`, chips: ["Book an appointment", "Our services"] }),
     greet: () => ({ html: "Hello! How can I help you today?", chips: ["Book an appointment", "Opening hours", "Prices"] }),
@@ -430,13 +457,13 @@
   const synth = window.speechSynthesis;
   let inCall = false, rec = null, listening = false;
   if (SR) micBtn.hidden = false;
-  // Text to read aloud: no "Learn more"-style page links, list items and lines as
+  // Text to read aloud: no "Learn more"-style links (more()), list items and lines as
   // separate sentences, "8:00 am – 6:00 pm" as "8:00 am to 6:00 pm", "$450" as "450 dollars".
   const plain = (html) => html
-    .replace(/<a href="\/[^"]*">[^<]*<\/a>/g, "")
+    .replace(/<a class="lm-more"[^>]*>[^<]*<\/a>/g, "")
     .replace(/<\/li>|<\/ul>|<br>/g, ". ").replace(/<[^>]+>/g, " ")
     .replace(/&amp;/g, " and ").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&[a-z]+;/g, " ")
-    .replace(/\s*–\s*/g, " to ").replace(/\$(\d[\d,]*)/g, "$1 dollars")
+    .replace(/\s*–\s*/g, " to ").replace(/\$(\d[\d,]*)/g, "$1 dollars").replace(/\/month\b/g, " a month")
     .replace(/:\s*\./g, ":").replace(/([.?!])(\s*\.)+/g, "$1").replace(/\s+([.,:])/g, "$1").replace(/\s{2,}/g, " ").trim();
   // Chrome can stop a long utterance part-way without ending it, so speak in short pieces.
   const pieces = (text) => text.split(/(?<=[.?!])\s+/).reduce((out, s) => {
