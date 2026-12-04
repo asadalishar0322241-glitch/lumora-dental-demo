@@ -22,7 +22,7 @@ if ($Url) {
 if (Test-Path $Out) { Remove-Item -Recurse -Force $Out }
 New-Item -ItemType Directory -Force $Out | Out-Null
 
-$skip = @('.git', '.claude', 'deploy', 'tools', 'serve.ps1', '.gitignore')
+$skip = @('.git', '.claude', 'deploy', 'tools', 'case-study', 'serve.ps1', '.gitignore')
 Get-ChildItem -Path $Root -Force | Where-Object { $skip -notcontains $_.Name } |
   ForEach-Object { Copy-Item -Path $_.FullName -Destination $Out -Recurse -Force }
 

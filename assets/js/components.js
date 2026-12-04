@@ -314,4 +314,12 @@
   }
 
   window.SITE_UTILS = { isSet, esc, ph, telHref };
+
+  // Demo chat & voice assistant, loaded on every page (set SITE.assistant = false to turn it off)
+  if (S.assistant !== false && !document.querySelector('script[src="/assets/js/assistant.js"]')) {
+    const a = document.createElement("script");
+    a.src = "/assets/js/assistant.js";
+    a.defer = true;
+    document.body.appendChild(a);
+  }
 })();
