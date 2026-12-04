@@ -53,7 +53,7 @@ The site runs on any static host. Netlify and Cloudflare Pages read the `_header
    - the response headers include `Content-Security-Policy` (browser dev tools → Network → the page → Headers);
    - a shared link shows the preview image (paste it into a messaging app).
 
-On another host (Vercel, Apache, Nginx), copy the headers from `_headers` into that host's configuration.
+On Vercel, `vercel.json` already holds the same headers (and `.vercelignore` keeps the tools and case study off the site). On Apache or Nginx, copy the headers from `_headers` into that host's configuration. Keep `_headers` and `vercel.json` in step.
 
 `tools/set-site-url.ps1` does the same domain swap directly on a folder. It is useful if the source itself should carry the live domain.
 
@@ -82,7 +82,7 @@ Work through this list with the practice before the site goes live under its nam
 
 **Let search engines in**
 - [ ] Remove the `noindex` robots meta tag from every page that should appear in search. Keep it on `styleguide.html`, `404.html` and the profile template.
-- [ ] Remove `X-Robots-Tag: noindex` from `_headers`.
+- [ ] Remove `X-Robots-Tag: noindex` from `_headers` (and `vercel.json` on Vercel).
 - [ ] Check `sitemap.xml` lists exactly the public pages, then submit it in Google Search Console.
 
 **Security and privacy**

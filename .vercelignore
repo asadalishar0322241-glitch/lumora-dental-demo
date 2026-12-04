@@ -1,0 +1,8 @@
+# Files in the repo that are not part of the website (same list as tools/build-deploy.ps1)
+tools
+case-study
+deploy
+serve.ps1
+README.md
+_headers
+.claude
