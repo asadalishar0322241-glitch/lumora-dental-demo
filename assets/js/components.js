@@ -181,10 +181,10 @@
     const focusables = () => drawer.querySelectorAll("a[href], button:not([disabled])");
     const openDrawer = () => {
       drawer.hidden = false;
-      requestAnimationFrame(() => drawer.classList.add("is-open"));
       toggle.setAttribute("aria-expanded", "true");
       document.body.classList.add("no-scroll");
-      closeBtn.focus();
+      // Focus only once the drawer is visible: a visibility:hidden element can't take focus
+      requestAnimationFrame(() => { drawer.classList.add("is-open"); closeBtn.focus(); });
     };
     const closeDrawer = () => {
       drawer.classList.remove("is-open");
@@ -195,8 +195,8 @@
     };
     toggle.addEventListener("click", openDrawer);
     closeBtn.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) closeDrawer(); });
     drawer.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") return closeDrawer();
       if (e.key !== "Tab") return;
       const f = [...focusables()].filter((el) => el.offsetParent !== null);
       const first = f[0], last = f[f.length - 1];
