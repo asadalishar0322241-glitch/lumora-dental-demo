@@ -185,7 +185,7 @@
     bot: () => ({ html: `I'm a demo assistant for ${esc(S.name)}. My answers come from this website only. For anything else, our team is on ${tel()}.`, chips: ["Book an appointment", "Our services"] }),
     greet: () => ({ html: "Hello! How can I help you today?", chips: ["Book an appointment", "Opening hours", "Prices"] }),
     thanks: () => ({ html: "You're welcome! Is there anything else I can help with?", chips: ["Book an appointment", "Opening hours"] }),
-    bye: () => ({ html: `Thank you for contacting ${esc(S.name)}. Take care!`, chips: [] }),
+    bye: () => ({ html: `Thank you for contacting ${esc(S.name)}. Take care!`, chips: [], hangUp: true }),
   };
   const CHIP_TEXT = { "Our services": "services", "Dental emergency": "emergency", "Directions": "directions", "Parking": "parking", "Contact details": "contact", "Payment options": "payment options", "Membership plans": "membership", "Patient forms": "forms", "Book a consultation": "book an appointment" };
 
@@ -368,7 +368,7 @@
   const launch = $(".lm-launch"), panel = $(".lm-panel"), log = $(".lm-log"), chips = $(".lm-chips");
   const form = $(".lm-form"), input = $(".lm-input"), micBtn = $(".lm-mic"), callBtn = $(".lm-call"), callbar = $(".lm-callbar"), callState = $(".lm-callstate");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let started = false, busy = false;
+  let started = false, busy = false, queued = null;
 
   function addMsg(who, html) {
     const el = document.createElement("div");
@@ -391,12 +391,15 @@
       addMsg("bot", r.html);
       setChips(r.chips);
       busy = false;
-      speak(r.html);
+      // Something said or typed while the assistant was answering: answer that next.
+      if (queued) { const q = queued; queued = null; send(q); return; }
+      speak(r.html, r.hangUp);
     }, reduce ? 0 : 450);
   }
   function send(text) {
     text = text.trim();
-    if (!text || busy) return;
+    if (!text) return;
+    if (busy) { queued = text; return; }
     addMsg("user", esc(text));
     setChips([]);
     const r = reply(CHIP_TEXT[text] && !bk ? CHIP_TEXT[text] : text);
@@ -427,29 +430,56 @@
   const synth = window.speechSynthesis;
   let inCall = false, rec = null, listening = false;
   if (SR) micBtn.hidden = false;
-  const plain = (html) => html.replace(/<li>/g, ". ").replace(/<br>/g, ". ").replace(/<[^>]+>/g, "").replace(/&amp;/g, "and").replace(/&#39;/g, "'").replace(/&[a-z]+;/g, " ").replace(/\$(\d[\d,]*)/g, "$1 dollars");
-  function speak(html) {
+  // Text to read aloud: no "Learn more"-style page links, list items and lines as
+  // separate sentences, "8:00 am – 6:00 pm" as "8:00 am to 6:00 pm", "$450" as "450 dollars".
+  const plain = (html) => html
+    .replace(/<a href="\/[^"]*">[^<]*<\/a>/g, "")
+    .replace(/<\/li>|<\/ul>|<br>/g, ". ").replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, " and ").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&[a-z]+;/g, " ")
+    .replace(/\s*–\s*/g, " to ").replace(/\$(\d[\d,]*)/g, "$1 dollars")
+    .replace(/:\s*\./g, ":").replace(/([.?!])(\s*\.)+/g, "$1").replace(/\s+([.,:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  // Chrome can stop a long utterance part-way without ending it, so speak in short pieces.
+  const pieces = (text) => text.split(/(?<=[.?!])\s+/).reduce((out, s) => {
+    s = s.trim();
+    if (s) { if (out.length && (out[out.length - 1] + " " + s).length <= 160) out[out.length - 1] += " " + s; else out.push(s); }
+    return out;
+  }, []);
+  let speakId = 0;
+  function speak(html, hangUp) {
     if (!inCall || !synth) return;
+    stopListening(); // the mic must not hear the assistant
     synth.cancel();
-    const u = new SpeechSynthesisUtterance(plain(html));
-    u.lang = "en-US"; u.rate = 1.02;
-    u.onend = () => { if (inCall) listen(); };
+    const id = ++speakId, parts = pieces(plain(html));
+    const done = () => { if (!inCall || id !== speakId) return; if (hangUp) endCall(); else listen(); };
+    if (!parts.length) { done(); return; }
     callState.textContent = "Assistant speaking…";
-    synth.speak(u);
+    parts.forEach((p, n) => {
+      const u = new SpeechSynthesisUtterance(p);
+      u.lang = "en-US"; u.rate = 1.02;
+      if (n === parts.length - 1) u.onend = done;
+      synth.speak(u);
+    });
+  }
+  function stopSpeaking() { speakId++; if (synth) synth.cancel(); }
+  function stopListening() {
+    if (!rec) return;
+    const r = rec; rec = null; listening = false; micBtn.classList.remove("is-on");
+    try { r.abort(); } catch (e) { /* already stopped */ }
   }
   function listen() {
     if (!SR || listening) return;
-    rec = new SR();
-    rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onresult = (e) => { const said = e.results[0][0].transcript; send(said); };
-    rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { addMsg("bot", "Microphone access was blocked, so I can't hear you. You can type instead."); endCall(); } };
-    rec.onend = () => { listening = false; micBtn.classList.remove("is-on"); if (inCall && !busy && !synth.speaking) callState.textContent = "Tap the mic or type to reply"; };
+    const r = (rec = new SR());
+    r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+    r.onresult = (e) => { if (rec === r) send(e.results[0][0].transcript); };
+    r.onerror = (e) => { if (rec === r && (e.error === "not-allowed" || e.error === "service-not-allowed")) { addMsg("bot", "Microphone access was blocked, so I can't hear you. You can type instead."); endCall(); } };
+    r.onend = () => { if (rec !== r) return; rec = null; listening = false; micBtn.classList.remove("is-on"); if (inCall && !busy && !(synth && synth.speaking)) callState.textContent = "Tap the mic or type to reply"; };
     listening = true;
     micBtn.classList.add("is-on");
     callState.textContent = "Listening…";
-    try { rec.start(); } catch (err) { listening = false; }
+    try { r.start(); } catch (err) { rec = null; listening = false; micBtn.classList.remove("is-on"); }
   }
-  micBtn.addEventListener("click", () => { if (listening && rec) rec.stop(); else listen(); });
+  // Tapping the mic while the assistant is talking interrupts it and listens instead.
+  micBtn.addEventListener("click", () => { if (listening && rec) rec.stop(); else { if (synth && synth.speaking) stopSpeaking(); listen(); } });
   function startCall() {
     if (!synth) { addMsg("bot", "Sorry, voice isn't supported in this browser. You can type your question instead."); return; }
     inCall = true;
@@ -461,8 +491,8 @@
   function endCall() {
     if (!inCall) return;
     inCall = false;
-    if (synth) synth.cancel();
-    if (rec) try { rec.abort(); } catch (e) { /* already stopped */ }
+    stopSpeaking();
+    stopListening();
     callBtn.setAttribute("aria-pressed", "false");
     callbar.hidden = true;
   }
