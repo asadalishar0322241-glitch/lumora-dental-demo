@@ -210,6 +210,7 @@
   function parseDate(t) {
     const base = today0(), M = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
     if (/\btoday\b/.test(t)) return base;
+    if (/\byesterday\b/.test(t)) { base.setDate(base.getDate() - 1); return base; }
     if (/\btomorrow\b/.test(t)) { base.setDate(base.getDate() + 1); return base; }
     let m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
     if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
@@ -297,7 +298,9 @@
       && (/\?|^(what|when|where|how|do|does|is|are|can|which|who)\b/.test(t) || q.id === "offtopic" || q.id === "severe");
     const err = isQuestion ? "question" : takeStep(bk.step, raw, t);
     if (err) {
-      if (isQuestion || (q.score >= 3 && !["book", "greet", "thanks", "service"].includes(q.id))) {
+      // Only step away from the booking for a real question, or for safety and off-topic
+      // messages. Otherwise a wrong answer (like "notanemail") just gets the step's own hint.
+      if (isQuestion || (q.score >= 3 && ["severe", "meds", "emergency", "offtopic"].includes(q.id))) {
         const a = (R[q.id] || R.unknown)(t), again = STEP_Q[bk.step]();
         return { html: `${a.html}<br><br>${again.html}`, chips: again.chips };
       }
@@ -312,7 +315,19 @@
     const t = raw.toLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
     if (bk) return bookingTurn(raw, t);
     const q = detect(t);
-    if (q.id === "book" || /^book an appointment$/.test(t)) { bk = { step: "type", data: {} }; const typed = BOOK_TYPES.find((x) => x[0] !== "other" && x[2].test(t)); if (typed && !takeStep("type", raw, t)) { bk.step = "patient"; return STEP_Q.patient(); } return STEP_Q.type(); }
+    // "Book an appointment for my toothache" is a booking request (with the urgent note), not just a question.
+    const wantsBook = q.id === "book" || (q.id === "emergency" && /\b(book|booking|appointment|schedule|reserve)\b/.test(t));
+    if (wantsBook || /^book an appointment$/.test(t)) {
+      bk = { step: "type", data: {} };
+      const typed = BOOK_TYPES.find((x) => x[0] !== "other" && x[2].test(t));
+      if (typed && !takeStep("type", raw, t)) {
+        bk.step = "patient";
+        const next = STEP_Q.patient(), note = bk.note;
+        bk.note = null;
+        return note ? { html: `${note}<br><br>${next.html}`, chips: next.chips } : next;
+      }
+      return STEP_Q.type();
+    }
     if (!q.id) return R.unknown();
     return (R[q.id] || R.unknown)(t);
   }
