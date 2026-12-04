@@ -642,7 +642,7 @@ body.has-sticky-cta { padding-bottom: 76px; }
 /* Error summary */
 .error-summary { padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); background: var(--color-error-soft); border-left: 3px solid var(--color-error); margin-bottom: var(--space-5); font-size: var(--fs-sm); }
 .error-summary:focus { outline: 2px solid var(--color-error); outline-offset: 2px; }
-.error-summary h3 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; color: var(--color-error); margin-bottom: var(--space-2); }
+.error-summary h2, .error-summary h3 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; color: var(--color-error); margin-bottom: var(--space-2); }
 .error-summary ul { padding-left: 1.1em; }
 .error-summary a { color: var(--color-error); }
 
