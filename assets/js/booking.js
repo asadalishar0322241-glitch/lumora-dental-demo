@@ -23,6 +23,7 @@
     const box = $("#external-scheduler");
     $("#external-link").href = B.externalSchedulerUrl;
     box.hidden = false;
+    form.hidden = true;
     return;
   }
   form.hidden = false;

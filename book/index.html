@@ -24,6 +24,7 @@
   <script src="/assets/js/site-config.js" defer></script>
   <script src="/assets/js/components.js" defer></script>
   <script src="/assets/js/booking.js" defer></script>
+  <noscript><style>#booking-form { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,7 +52,7 @@
             <a class="btn btn--lg" id="external-link" target="_blank" rel="noopener">Open online booking<span class="visually-hidden"> (opens in new tab)</span></a>
           </div>
 
-          <form id="booking-form" novalidate hidden>
+          <form id="booking-form" novalidate>
             <div class="progress" aria-hidden="true">
               <div class="progress-meta"><span id="progress-label">Step 1 of 5</span><span id="progress-name">Reason for visit</span></div>
               <div class="progress-bar"><span id="progress-fill" style="width:20%"></span></div>
@@ -78,7 +79,7 @@
               </fieldset>
               <div class="urgent" id="urgent-note" style="margin-top:var(--space-5)" hidden>
                 <h3 class="h4" style="color:var(--color-error)">For urgent problems, please call</h3>
-                <p class="small">Calling lets us advise you straight away: <a data-site-link="phone"><span data-site="phone"></span></a>. If you have swelling affecting breathing or swallowing, or bleeding that won't stop, call your local emergency number.</p>
+                <p class="small">Calling lets us advise you straight away: <a data-site-link="phone"><span data-site="phone">(212) 555-0147</span></a>. If you have swelling affecting breathing or swallowing, or bleeding that won't stop, call your local emergency number.</p>
               </div>
               <div class="step-actions"><button type="button" class="btn btn--lg" data-next>Continue</button></div>
             </div>
@@ -143,7 +144,7 @@
                 </fieldset>
                 <div class="field span-2" id="f-notes"><label class="label" for="notes">Anything else we should know? <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="textarea" id="notes" name="notes" maxlength="500" aria-describedby="notes-hint"></textarea><span class="hint" id="notes-hint">Please don't include detailed medical history — we'll ask about this at your visit. Max 500 characters.</span></div>
                 <div class="hp-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-                <div class="field span-2" id="f-consent"><label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"> <span>I agree to <span data-site="name"></span> contacting me about this request, as described in the <a href="/privacy/">privacy policy</a>.<span class="req" aria-hidden="true" style="color:var(--color-error)"> *</span></span></label><span class="field-error" id="consent-error" hidden></span></div>
+                <div class="field span-2" id="f-consent"><label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"> <span>I agree to <span data-site="name">Lumora Dental Studio</span> contacting me about this request, as described in the <a href="/privacy/">privacy policy</a>.<span class="req" aria-hidden="true" style="color:var(--color-error)"> *</span></span></label><span class="field-error" id="consent-error" hidden></span></div>
               </div>
               <div class="step-actions"><button type="button" class="btn btn--secondary btn--lg" data-back>Back</button><button type="button" class="btn btn--lg" data-next>Review request</button></div>
             </div>
@@ -186,7 +187,7 @@
           </div>
           <div class="info-panel">
             <h2 class="h4">Prefer to call?</h2>
-            <p class="small"><a data-site-link="phone"><span data-site="phone"></span></a></p>
+            <p class="small"><a data-site-link="phone"><span data-site="phone">(212) 555-0147</span></a></p>
             <div class="hours small" data-site-hours></div>
           </div>
           <p class="small muted">We use your information only to arrange your appointment. See our <a href="/privacy/">privacy policy</a>.</p>
