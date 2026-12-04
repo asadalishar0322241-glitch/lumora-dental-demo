@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Forms | Lumora Dental Studio</title>
+  <meta name="description" content="Complete your Lumora Dental Studio patient forms before your appointment to save time at check-in.">
+  <link rel="canonical" href="https://www.lumoradentalstudio.com/patients/forms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumora Dental Studio">
+  <meta property="og:title" content="Patient Forms | Lumora Dental Studio">
+  <meta property="og:description" content="Complete your Lumora Dental Studio patient forms before your appointment to save time at check-in.">
+  <meta property="og:url" content="https://www.lumoradentalstudio.com/patients/forms/">
+  <meta property="og:image" content="https://www.lumoradentalstudio.com/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/site-config.js" defer></script>
+  <script src="/assets/js/components.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/patients/">Patients</a></li><li aria-current="page">Patient Forms</li></ol></nav>
+        <h1>Patient <em class="accent">forms</em></h1>
+        <p class="lead" style="max-width:58ch">Completing your forms before your appointment saves time at check-in and helps us prepare for your visit.</p>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:var(--space-4)" aria-labelledby="forms-title">
+      <div class="container">
+        <div class="booking">
+          <div>
+            <h2 id="forms-title" class="h3" style="margin-bottom:var(--space-5)">Forms to complete</h2>
+            <!-- Forms are listed from site-config.js → patient.forms -->
+            <ul class="form-list" role="list" data-patient-forms></ul>
+            <noscript><p class="notice">Please contact the clinic to receive your patient forms.</p></noscript>
+          </div>
+          <aside class="booking-aside stack" style="--stack-gap:var(--space-5)" aria-label="About patient forms">
+            <div class="info-panel">
+              <h2 class="h4">Your information is sensitive</h2>
+              <p class="small">Medical history forms should only be completed through the clinic's secure form system, on paper, or at your appointment.</p>
+              <p class="small"><strong>Please don't email</strong> completed medical forms or health details.</p>
+            </div>
+            <div class="info-panel">
+              <h2 class="h4">Need help?</h2>
+              <p class="small">If you can't complete your forms in advance, just arrive a little early and we'll help you at reception.</p>
+              <p class="small"><a data-site-link="phone"><span data-site="phone"></span></a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" aria-label="Book an appointment">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div><h2>Haven't booked yet?</h2><p>Request an appointment and we'll send you everything you need.</p></div>
+          <div class="cluster"><a class="btn btn--light btn--lg" href="/book/?type=new-patient">Request an Appointment</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

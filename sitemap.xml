@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Indexable pages only. https://www.lumoradentalstudio.com is replaced at deploy time by tools/set-site-url.ps1.
+     Add /privacy/ and /terms/ once their noindex tag is removed after legal review. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.lumoradentalstudio.com/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/about/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/dentists/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/locations/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/services/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/services/general-dentistry/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/services/cosmetic-dentistry/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/services/clear-aligners/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/services/restorative-dentistry/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/services/emergency-dentistry/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/book/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/patients/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/patients/new-patients/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/patients/forms/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/patients/faq/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/insurance/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/resources/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/resources/aftercare/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/resources/brushing-and-flossing/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/resources/sensitive-teeth/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/contact/</loc></url>
+  <url><loc>https://www.lumoradentalstudio.com/accessibility/</loc></url>
+</urlset>

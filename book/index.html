@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request an Appointment | Lumora Dental Studio</title>
+  <meta name="description" content="Request a dental appointment at Lumora Dental Studio in New York. Choose your preferred day and time and our team will contact you to confirm.">
+  <link rel="canonical" href="https://www.lumoradentalstudio.com/book/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumora Dental Studio">
+  <meta property="og:title" content="Request an Appointment | Lumora Dental Studio">
+  <meta property="og:description" content="Request a dental appointment at Lumora Dental Studio in New York. Choose your preferred day and time and our team will contact you to confirm.">
+  <meta property="og:url" content="https://www.lumoradentalstudio.com/book/">
+  <meta property="og:image" content="https://www.lumoradentalstudio.com/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/site-config.js" defer></script>
+  <script src="/assets/js/components.js" defer></script>
+  <script src="/assets/js/booking.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <header class="page-hero" style="padding-bottom:var(--space-6)">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Request an Appointment</li></ol></nav>
+        <h1>Request an <em class="accent">appointment</em></h1>
+        <p class="lead" style="max-width:60ch">Tell us what you need and when suits you. This is a request — our team will contact you to confirm an available time.</p>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:0">
+      <div class="container booking">
+        <div class="booking-panel">
+          <noscript><div class="notice">Online requests need JavaScript. Please call the clinic to book an appointment.</div></noscript>
+
+          <!-- Shown instead of the form when an external scheduler is configured -->
+          <div id="external-scheduler" class="result" hidden>
+            <div class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <h2 class="h3">Book through our online scheduler</h2>
+            <p>You'll be taken to our secure booking system to choose a time.</p>
+            <a class="btn btn--lg" id="external-link" target="_blank" rel="noopener">Open online booking<span class="visually-hidden"> (opens in new tab)</span></a>
+          </div>
+
+          <form id="booking-form" novalidate hidden>
+            <div class="progress" aria-hidden="true">
+              <div class="progress-meta"><span id="progress-label">Step 1 of 5</span><span id="progress-name">Reason for visit</span></div>
+              <div class="progress-bar"><span id="progress-fill" style="width:20%"></span></div>
+            </div>
+            <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+              <h3>Please check the following:</h3><ul></ul>
+            </div>
+
+            <!-- STEP 1 · Reason -->
+            <!-- CONFIRM WITH CLINIC: keep only appointment types the practice offers -->
+            <div class="step-panel" data-step="1" data-name="Reason for visit">
+              <fieldset id="fs-type">
+                <legend><h2 class="step-title" tabindex="-1">What would you like to book?</h2></legend>
+                <p class="step-desc">Choose the option closest to your needs. You can add details later.</p>
+                <div class="options options--2">
+                  <label class="option"><input type="radio" name="type" value="checkup" required><span class="option-label"><strong>Check-up &amp; clean</strong><small>Routine examination and cleaning</small></span></label>
+                  <label class="option"><input type="radio" name="type" value="new-patient"><span class="option-label"><strong>New patient visit</strong><small>Comprehensive first examination</small></span></label>
+                  <label class="option"><input type="radio" name="type" value="cosmetic"><span class="option-label"><strong>Cosmetic consultation</strong><small>Whitening, veneers or bonding</small></span></label>
+                  <label class="option"><input type="radio" name="type" value="aligners"><span class="option-label"><strong>Clear aligner assessment</strong><small>Teeth straightening options</small></span></label>
+                  <label class="option"><input type="radio" name="type" value="restorative"><span class="option-label"><strong>Restorative consultation</strong><small>Crowns, bridges or implants</small></span></label>
+                  <label class="option"><input type="radio" name="type" value="urgent"><span class="option-label"><strong>Toothache or urgent problem</strong><small>Pain, damage or swelling</small></span></label>
+                  <label class="option" style="grid-column:1/-1"><input type="radio" name="type" value="other"><span class="option-label"><strong>Something else</strong><small>Tell us more in the next steps</small></span></label>
+                </div>
+              </fieldset>
+              <div class="urgent" id="urgent-note" style="margin-top:var(--space-5)" hidden>
+                <h3 class="h4" style="color:var(--color-error)">For urgent problems, please call</h3>
+                <p class="small">Calling lets us advise you straight away: <a data-site-link="phone"><span data-site="phone"></span></a>. If you have swelling affecting breathing or swallowing, or bleeding that won't stop, call your local emergency number.</p>
+              </div>
+              <div class="step-actions"><button type="button" class="btn btn--lg" data-next>Continue</button></div>
+            </div>
+
+            <!-- STEP 2 · Patient -->
+            <div class="step-panel" data-step="2" data-name="About you" hidden>
+              <fieldset id="fs-patient">
+                <legend><h2 class="step-title" tabindex="-1">Have you visited us before?</h2></legend>
+                <p class="step-desc">This helps us plan the right length of appointment.</p>
+                <div class="options options--2">
+                  <label class="option"><input type="radio" name="patient" value="new" required><span class="option-label"><strong>I'm a new patient</strong><small>First visit to the clinic</small></span></label>
+                  <label class="option"><input type="radio" name="patient" value="returning"><span class="option-label"><strong>I'm a returning patient</strong><small>I've visited before</small></span></label>
+                </div>
+              </fieldset>
+              <!-- Only shown when more than one location is configured -->
+              <fieldset id="fs-location" style="margin-top:var(--space-6)" hidden>
+                <legend class="group-label">Preferred location</legend>
+                <div class="options options--2" id="location-options"></div>
+              </fieldset>
+              <div class="step-actions"><button type="button" class="btn btn--secondary btn--lg" data-back>Back</button><button type="button" class="btn btn--lg" data-next>Continue</button></div>
+            </div>
+
+            <!-- STEP 3 · Preferred time -->
+            <div class="step-panel" data-step="3" data-name="Preferred time" hidden>
+              <h2 class="step-title" tabindex="-1">When would suit you?</h2>
+              <p class="step-desc">These are preferences, not live availability. We'll contact you with the closest available time.</p>
+              <div class="form-grid">
+                <div class="field" id="f-date">
+                  <label class="label" for="date">Preferred date<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="date" id="date" name="date" required aria-describedby="date-hint date-error">
+                  <span class="hint" id="date-hint">Choose a date from tomorrow onwards.</span>
+                  <span class="field-error" id="date-error" hidden></span>
+                </div>
+                <fieldset id="fs-time">
+                  <legend class="group-label">Preferred time of day<span class="req" aria-hidden="true" style="color:var(--color-error)">*</span></legend>
+                  <div class="options" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+                    <label class="option"><input type="radio" name="time" value="morning" required><span class="option-label"><strong>Morning</strong></span></label>
+                    <label class="option"><input type="radio" name="time" value="afternoon"><span class="option-label"><strong>Afternoon</strong></span></label>
+                    <label class="option"><input type="radio" name="time" value="any"><span class="option-label"><strong>Any time</strong></span></label>
+                  </div>
+                </fieldset>
+                <label class="check"><input type="checkbox" name="flexible" value="yes"> I'm flexible — please offer me the earliest available appointment.</label>
+              </div>
+              <div class="step-actions"><button type="button" class="btn btn--secondary btn--lg" data-back>Back</button><button type="button" class="btn btn--lg" data-next>Continue</button></div>
+            </div>
+
+            <!-- STEP 4 · Contact -->
+            <div class="step-panel" data-step="4" data-name="Your details" hidden>
+              <h2 class="step-title" tabindex="-1">How can we reach you?</h2>
+              <p class="step-desc">We'll only use these details to arrange your appointment.</p>
+              <div class="form-grid form-grid--2">
+                <div class="field" id="f-firstName"><label class="label" for="firstName">First name<span class="req" aria-hidden="true">*</span></label><input class="input" id="firstName" name="firstName" autocomplete="given-name" required maxlength="60" aria-describedby="firstName-error"><span class="field-error" id="firstName-error" hidden></span></div>
+                <div class="field" id="f-lastName"><label class="label" for="lastName">Last name<span class="req" aria-hidden="true">*</span></label><input class="input" id="lastName" name="lastName" autocomplete="family-name" required maxlength="60" aria-describedby="lastName-error"><span class="field-error" id="lastName-error" hidden></span></div>
+                <div class="field" id="f-email"><label class="label" for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="input" type="email" id="email" name="email" autocomplete="email" required maxlength="120" aria-describedby="email-error"><span class="field-error" id="email-error" hidden></span></div>
+                <div class="field" id="f-phone"><label class="label" for="phone">Phone<span class="req" aria-hidden="true">*</span></label><input class="input" type="tel" id="phone" name="phone" autocomplete="tel" required maxlength="30" aria-describedby="phone-error"><span class="field-error" id="phone-error" hidden></span></div>
+                <fieldset class="span-2" id="fs-contact">
+                  <legend class="group-label">Preferred contact method</legend>
+                  <div class="options" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+                    <label class="option"><input type="radio" name="contactMethod" value="phone" checked><span class="option-label"><strong>Phone</strong></span></label>
+                    <label class="option"><input type="radio" name="contactMethod" value="email"><span class="option-label"><strong>Email</strong></span></label>
+                  </div>
+                </fieldset>
+                <div class="field span-2" id="f-notes"><label class="label" for="notes">Anything else we should know? <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="textarea" id="notes" name="notes" maxlength="500" aria-describedby="notes-hint"></textarea><span class="hint" id="notes-hint">Please don't include detailed medical history — we'll ask about this at your visit. Max 500 characters.</span></div>
+                <div class="hp-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                <div class="field span-2" id="f-consent"><label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"> <span>I agree to <span data-site="name"></span> contacting me about this request, as described in the <a href="/privacy/">privacy policy</a>.<span class="req" aria-hidden="true" style="color:var(--color-error)"> *</span></span></label><span class="field-error" id="consent-error" hidden></span></div>
+              </div>
+              <div class="step-actions"><button type="button" class="btn btn--secondary btn--lg" data-back>Back</button><button type="button" class="btn btn--lg" data-next>Review request</button></div>
+            </div>
+
+            <!-- STEP 5 · Review -->
+            <div class="step-panel" data-step="5" data-name="Review" hidden>
+              <h2 class="step-title" tabindex="-1">Review your request</h2>
+              <p class="step-desc">Please check your details before sending.</p>
+              <dl class="review" id="review"></dl>
+              <div class="notice" style="margin-top:var(--space-5)"><span aria-hidden="true">ⓘ</span><span>Sending this form is a request, not a confirmed booking. Our team will contact you to confirm a time.</span></div>
+              <div class="step-actions"><button type="button" class="btn btn--secondary btn--lg" data-back>Back</button><button type="submit" class="btn btn--lg" id="submit-btn">Send request</button></div>
+            </div>
+          </form>
+
+          <!-- Result states -->
+          <div id="result-success" class="result" tabindex="-1" hidden>
+            <div class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h2 class="h3">Request received</h2>
+            <p>Thank you, <strong id="result-name"></strong>. Your appointment is <strong>not yet confirmed</strong> — our team will contact you by <span id="result-method"></span> <span data-site="booking.responseTime"></span> to arrange a time.</p>
+            <p class="small" id="demo-note" hidden><span class="is-placeholder">Demo website: this is a portfolio sample, so your request was not sent to a real clinic.</span></p>
+            <div class="cluster" style="justify-content:center"><a class="btn btn--secondary" href="/">Back to home</a><a class="btn btn--secondary" href="/patients/new-patients/">New patient information</a></div>
+          </div>
+          <div id="result-error" class="result result--error" tabindex="-1" hidden>
+            <div class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <h2 class="h3">We couldn't send your request</h2>
+            <p id="result-error-msg">Something went wrong. Your details have not been sent. Please try again, or call the clinic to book.</p>
+            <div class="cluster" style="justify-content:center"><button type="button" class="btn" id="retry-btn">Try again</button><a class="btn btn--secondary" data-phone-cta>Call <span data-phone-text></span></a></div>
+          </div>
+          <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="booking-aside stack" style="--stack-gap:var(--space-5)" aria-label="Booking information">
+          <div class="info-panel">
+            <h2 class="h4">What happens next</h2>
+            <ol class="check-list" style="font-size:var(--fs-sm)">
+              <li>We review your request.</li>
+              <li>We contact you to confirm an available time.</li>
+              <li>You receive your appointment details.</li>
+            </ol>
+          </div>
+          <div class="info-panel">
+            <h2 class="h4">Prefer to call?</h2>
+            <p class="small"><a data-site-link="phone"><span data-site="phone"></span></a></p>
+            <div class="hours small" data-site-hours></div>
+          </div>
+          <p class="small muted">We use your information only to arrange your appointment. See our <a href="/privacy/">privacy policy</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

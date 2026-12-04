@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Lumora Dental Studio</title>
+  <meta name="description" content="Contact Lumora Dental Studio in New York. Phone, email, address, opening hours and a contact form for general enquiries.">
+  <link rel="canonical" href="https://www.lumoradentalstudio.com/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumora Dental Studio">
+  <meta property="og:title" content="Contact Us | Lumora Dental Studio">
+  <meta property="og:description" content="Contact Lumora Dental Studio in New York. Phone, email, address, opening hours and a contact form for general enquiries.">
+  <meta property="og:url" content="https://www.lumoradentalstudio.com/contact/">
+  <meta property="og:image" content="https://www.lumoradentalstudio.com/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/site-config.js" defer></script>
+  <script src="/assets/js/components.js" defer></script>
+  <script src="/assets/js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <header class="page-hero" style="padding-bottom:var(--space-6)">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+        <h1>Get in <em class="accent">touch</em></h1>
+        <p class="lead" style="max-width:58ch">Questions about treatment, costs or your visit? Send us a message or call the clinic.</p>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:0">
+      <div class="container booking">
+        <div class="booking-panel">
+          <div class="notice" style="margin-bottom:var(--space-6)"><span aria-hidden="true">ⓘ</span><span>To book, please use our <a href="/book/">appointment request form</a>. For urgent dental problems, call the clinic — don't use this form.</span></div>
+          <noscript><p class="notice">Please call or email the clinic to get in touch.</p></noscript>
+
+          <form id="contact-form" novalidate hidden>
+            <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden><h3>Please check the following:</h3><ul></ul></div>
+            <h2 class="h3" style="margin-bottom:var(--space-5)">Send a message</h2>
+            <div class="form-grid form-grid--2">
+              <div class="field" id="f-name"><label class="label" for="name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="name" name="name" autocomplete="name" required maxlength="100" aria-describedby="name-error"><span class="field-error" id="name-error" hidden></span></div>
+              <div class="field" id="f-email"><label class="label" for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="input" type="email" id="email" name="email" autocomplete="email" required maxlength="120" aria-describedby="email-error"><span class="field-error" id="email-error" hidden></span></div>
+              <div class="field" id="f-phone"><label class="label" for="phone">Phone <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30" aria-describedby="phone-error"><span class="field-error" id="phone-error" hidden></span></div>
+              <div class="field" id="f-topic"><label class="label" for="topic">Topic<span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="topic" name="topic" required aria-describedby="topic-error">
+                  <option value="">Choose a topic</option>
+                  <option value="general">General question</option>
+                  <option value="treatment">Treatment information</option>
+                  <option value="costs">Costs &amp; insurance</option>
+                  <option value="appointment">An existing appointment</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="other">Something else</option>
+                </select><span class="field-error" id="topic-error" hidden></span></div>
+              <div class="field span-2" id="f-message"><label class="label" for="message">Message<span class="req" aria-hidden="true">*</span></label><textarea class="textarea" id="message" name="message" required maxlength="1000" aria-describedby="message-hint message-error"></textarea><span class="hint" id="message-hint">Please don't include detailed medical information. Max 1,000 characters.</span><span class="field-error" id="message-error" hidden></span></div>
+              <div class="hp-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+              <div class="field span-2" id="f-consent"><label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"> <span>I agree to <span data-site="name"></span> using my details to respond to this message, as described in the <a href="/privacy/">privacy policy</a>.<span class="req" aria-hidden="true" style="color:var(--color-error)"> *</span></span></label><span class="field-error" id="consent-error" hidden></span></div>
+            </div>
+            <div class="step-actions"><button type="submit" class="btn btn--lg" id="submit-btn">Send message</button></div>
+          </form>
+
+          <div id="result-success" class="result" tabindex="-1" hidden>
+            <div class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h2 class="h3">Message received</h2>
+            <p>Thank you for getting in touch. Our team will reply as soon as possible.</p>
+            <p class="small" id="demo-note" hidden><span class="is-placeholder">Demo website: this is a portfolio sample, so your message was not sent to a real clinic.</span></p>
+            <div class="cluster" style="justify-content:center"><a class="btn btn--secondary" href="/">Back to home</a></div>
+          </div>
+          <div id="result-error" class="result result--error" tabindex="-1" hidden>
+            <div class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <h2 class="h3">We couldn't send your message</h2>
+            <p id="result-error-msg">Something went wrong and your message has not been sent. Please try again, or call or email the clinic.</p>
+            <div class="cluster" style="justify-content:center"><button type="button" class="btn" id="retry-btn">Try again</button></div>
+          </div>
+          <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="booking-aside stack" style="--stack-gap:var(--space-5)" aria-label="Clinic contact details">
+          <div class="info-panel">
+            <h2 class="h4">Contact details</h2>
+            <dl class="stack" style="--stack-gap:var(--space-3)">
+              <div><dt class="small muted">Phone</dt><dd style="margin:0"><a data-site-link="phone"><span data-site="phone"></span></a></dd></div>
+              <div><dt class="small muted">Email</dt><dd style="margin:0"><a data-site-link="email"><span data-site="email"></span></a></dd></div>
+              <div><dt class="small muted">Address</dt><dd style="margin:0"><address style="font-style:normal" data-site-address></address></dd></div>
+            </dl>
+            <a class="link-arrow" href="/locations/">Directions &amp; parking</a>
+          </div>
+          <div class="info-panel"><h2 class="h4">Opening hours</h2><div class="hours small" data-site-hours></div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

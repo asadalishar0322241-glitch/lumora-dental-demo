@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insurance, Pricing &amp; Payment | Lumora Dental Studio</title>
+  <meta name="description" content="Dental insurance, payment methods, treatment costs and financing options at Lumora Dental Studio in New York. Clear estimates before treatment.">
+  <link rel="canonical" href="https://www.lumoradentalstudio.com/insurance/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumora Dental Studio">
+  <meta property="og:title" content="Insurance, Pricing &amp; Payment | Lumora Dental Studio">
+  <meta property="og:description" content="Dental insurance, payment methods, treatment costs and financing options at Lumora Dental Studio in New York. Clear estimates before treatment.">
+  <meta property="og:url" content="https://www.lumoradentalstudio.com/insurance/">
+  <meta property="og:image" content="https://www.lumoradentalstudio.com/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/site-config.js" defer></script>
+  <script src="/assets/js/components.js" defer></script>
+  <script src="/assets/js/finance.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Insurance &amp; Pricing</li></ol></nav>
+        <h1>Insurance, pricing &amp; <em class="accent">payment</em></h1>
+        <p class="lead" style="max-width:60ch">Clear information about costs and coverage — so you can make decisions about your care with confidence.</p>
+      </div>
+    </header>
+
+    <nav class="jump-nav" aria-label="On this page"><div class="container"><ul role="list" id="finance-jump">
+      <li><a href="#insurance">Insurance</a></li><li><a href="#payment">Payment</a></li><li><a href="#costs">Treatment costs</a></li><li data-section-link="financing"><a href="#financing">Financing</a></li><li data-section-link="membership"><a href="#membership">Membership</a></li><li><a href="#faq">FAQ</a></li>
+    </ul></div></nav>
+
+    <!-- ============ INSURANCE ============ -->
+    <section class="section" id="insurance" aria-labelledby="insurance-title">
+      <div class="container split" style="align-items:start">
+        <div class="stack" style="--stack-gap:var(--space-5)" data-reveal>
+          <span class="eyebrow">Dental insurance</span>
+          <h2 id="insurance-title">Making the most of your benefits</h2>
+          <p class="muted" data-finance="insuranceNote"></p>
+          <div>
+            <h3 class="group-label">Insurance plans we work with</h3>
+            <ul class="pill-list" role="list" data-finance-list="insurers"></ul>
+          </div>
+          <p class="small muted">Plan names are listed for information only. Coverage depends on your individual plan — please check your benefits with your insurer.</p>
+        </div>
+        <div class="info-panel" data-reveal>
+          <h3>Using your insurance</h3>
+          <ol class="feature-list">
+            <li><div><h4 class="h4" style="font-size:1.1rem">Share your details</h4><p>Bring your insurance information to your appointment or tell us when you book.</p></div></li>
+            <li><div><h4 class="h4" style="font-size:1.1rem">Check your benefits</h4><p>Your insurer can confirm what your plan covers, any limits and your share of the cost.</p></div></li>
+            <li><div><h4 class="h4" style="font-size:1.1rem">Know before treatment</h4><p>We'll give you an estimate of costs before treatment so there are no surprises.</p></div></li>
+          </ol>
+          <p class="small muted">Not sure about your coverage? Contact us and we'll help you understand what to ask your insurer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAYMENT METHODS ============ -->
+    <section class="section section--surface" id="payment" aria-labelledby="payment-title">
+      <div class="container split" style="align-items:start">
+        <div class="stack" style="--stack-gap:var(--space-4)" data-reveal>
+          <span class="eyebrow">Payment</span>
+          <h2 id="payment-title">Ways to pay</h2>
+          <p class="muted">Payment is usually due at the time of your appointment unless otherwise arranged.</p>
+          <!-- CONFIRM WITH CLINIC: payment timing -->
+        </div>
+        <div class="stack" style="--stack-gap:var(--space-5)" data-reveal>
+          <div><h3 class="group-label">Accepted payment methods</h3><ul class="pill-list" role="list" data-finance-list="paymentMethods"></ul></div>
+          <div class="info-panel"><h3>Payment plans</h3><p class="small" data-finance="paymentPlans"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TREATMENT COSTS ============ -->
+    <!-- CONFIRM WITH CLINIC: written estimates before treatment (also stated in FAQ) -->
+    <section class="section" id="costs" aria-labelledby="costs-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Treatment costs</span>
+          <h2 id="costs-title">Transparent pricing</h2>
+          <p class="lead">Every mouth is different, so your exact cost depends on your needs. You'll always receive a written estimate before treatment begins.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table class="price-table">
+            <caption id="price-caption">Guide prices. Final costs are confirmed after an examination.</caption>
+            <thead><tr><th scope="col">Treatment</th><th scope="col">Price</th><th scope="col">Notes</th></tr></thead>
+            <tbody data-finance-prices></tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:var(--space-4)">Prices shown are a guide for self-paying patients and may change. Insurance contributions vary by plan.</p>
+      </div>
+    </section>
+
+    <!-- ============ FINANCING ============ -->
+    <section class="section section--alt" id="financing" aria-labelledby="financing-title" data-finance-section="financing">
+      <div class="container split" style="align-items:start">
+        <div class="stack" style="--stack-gap:var(--space-4)" data-reveal>
+          <span class="eyebrow">Financing</span>
+          <h2 id="financing-title">Spread the cost of treatment</h2>
+          <p class="muted">For larger treatment plans, financing may help you spread payments over time.</p>
+        </div>
+        <div class="info-panel" data-reveal>
+          <h3>Financing through <span data-finance="financing.provider"></span></h3>
+          <p class="small" data-finance="financing.summary"></p>
+          <a class="btn" data-finance-link="financing.url" target="_blank" rel="noopener">Learn more &amp; apply<span class="visually-hidden"> (opens in new tab, external site)</span></a>
+          <p class="small muted">Financing is provided by a third party and is subject to their application and approval process. Approval is not guaranteed. Please read the provider's terms before applying.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEMBERSHIP ============ -->
+    <section class="section" id="membership" aria-labelledby="membership-title" data-finance-section="membership">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Membership</span>
+          <h2 id="membership-title">No insurance? Consider a membership plan</h2>
+          <p class="lead">A simple way to budget for routine preventive care.</p>
+        </div>
+        <div class="plan-grid" data-finance-plans data-reveal></div>
+        <p class="small muted" style="margin-top:var(--space-4)">Membership plans are not insurance. Plan terms apply.</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section--surface" id="faq" aria-labelledby="faq-title">
+      <div class="container split" style="align-items:start">
+        <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2 id="faq-title">Cost &amp; payment questions</h2></div>
+        <div class="faq" data-reveal>
+          <details><summary>Will I know the cost before treatment?</summary><div class="faq-body"><p>Yes. After your examination, we'll explain your options and give you a written estimate before any treatment begins.</p></div></details>
+          <details><summary>Why can't you give an exact price online?</summary><div class="faq-body"><p>The right treatment and its cost depend on your individual needs, which can only be assessed at an examination.</p></div></details>
+          <details><summary>What if my insurance doesn't cover everything?</summary><div class="faq-body"><p>We'll explain the expected out-of-pocket cost and any payment options before you decide to proceed.</p></div></details>
+          <details><summary>Do I need insurance to be seen?</summary><div class="faq-body"><p>No. Patients without insurance are welcome. You can pay per visit, use our <a href="#membership">membership plans</a> for routine care, or spread larger costs with <a href="#financing">financing</a>.</p></div></details>
+          <details><summary>Can I get a receipt for my insurer?</summary><div class="faq-body"><p>Yes. For in-network PPO plans we file the claim for you. If we are out of network, we still submit the claim and give you an itemized receipt with the treatment codes your insurer needs, so you can be reimbursed directly.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Book an appointment">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div><h2>Questions about costs or coverage?</h2><p>Contact us before your visit, or request an appointment and ask at your consultation.</p></div>
+          <div class="cluster"><a class="btn btn--light btn--lg" href="/book/">Request an Appointment</a><a class="btn btn--ghost-light btn--lg" href="/contact/">Contact us</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System | Lumora Dental Studio</title>
+  <meta name="description" content="Internal design system reference.">
+  <link rel="canonical" href="https://www.lumoradentalstudio.com/styleguide.html">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;1,9..144,400,50&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/site-config.js" defer></script>
+  <script src="/assets/js/components.js" defer></script>
+  <style>
+    .sg-swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface); }
+    .sg-swatch i { display: block; height: 88px; }
+    .sg-swatch div { padding: var(--space-3) var(--space-4); font-size: var(--fs-xs); }
+    .sg-swatch b { display: block; font-size: var(--fs-sm); }
+    .sg-row { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-top: 1px solid var(--color-line); }
+    @media (min-width: 768px) { .sg-row { grid-template-columns: 180px 1fr; align-items: baseline; } }
+    .sg-label { font-size: var(--fs-xs); color: var(--color-muted); font-family: ui-monospace, monospace; }
+    .sg-dark { background: var(--color-dark); padding: var(--space-6); border-radius: var(--radius-md); }
+    .sg-space { display: flex; align-items: end; gap: var(--space-3); flex-wrap: wrap; }
+    .sg-space span { background: var(--color-primary-soft); border: 1px solid var(--color-primary); display: block; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Design System</li></ol></nav>
+        <h1>Design system</h1>
+        <p class="lead" style="max-width:60ch">Tokens and components shared across every page. Internal reference, not indexed by search engines.</p>
+      </div>
+    </header>
+
+    <!-- Colour -->
+    <section class="section section--surface" aria-labelledby="sg-colour">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">01</span><h2 id="sg-colour">Colour</h2></div>
+        <div class="grid grid--4">
+          <div class="sg-swatch"><i style="background:var(--color-primary)"></i><div><b>Primary</b>#1F4E4A · buttons, links, accents</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-primary-soft)"></i><div><b>Primary soft</b>#E3ECE9 · icon badges, focus rings</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-accent)"></i><div><b>Clay accent</b>#B98B62 · sparing highlights</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-dark)"></i><div><b>Dark</b>#142023 · footer, dark sections</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-ink)"></i><div><b>Ink</b>#1C2629 · headings, body</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-muted)"></i><div><b>Muted</b>#6B7477 · secondary text</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-bg)"></i><div><b>Ivory</b>#F7F5F0 · page background</div></div>
+          <div class="sg-swatch"><i style="background:var(--color-bg-alt)"></i><div><b>Sand</b>#EFEBE3 · alternating sections</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Type -->
+    <section class="section" aria-labelledby="sg-type">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">02</span><h2 id="sg-type">Typography</h2>
+          <p class="muted">Display: Fraunces (soft optical serif). Body: Figtree (humanist sans).</p></div>
+        <div class="sg-row"><span class="sg-label">H1 · 40–72px</span><p class="h1">A <em class="accent">brighter</em> smile</p></div>
+        <div class="sg-row"><span class="sg-label">H2 · 32–48px</span><p class="h2">Care built around you</p></div>
+        <div class="sg-row"><span class="sg-label">H3 · 24–32px</span><p class="h3">Preventive dentistry</p></div>
+        <div class="sg-row"><span class="sg-label">H4 · 20–24px</span><p class="h4">What to expect at your visit</p></div>
+        <div class="sg-row"><span class="sg-label">Eyebrow</span><p><span class="eyebrow">Our services</span></p></div>
+        <div class="sg-row"><span class="sg-label">Lead · 18–20px</span><p class="lead">Unhurried appointments, clear explanations and treatment plans you understand before anything begins.</p></div>
+        <div class="sg-row"><span class="sg-label">Body · 17px</span><p style="max-width:65ch">Body copy is set at a comfortable reading size with generous line height. Paragraphs are limited to roughly 65 characters per line for readability on large screens.</p></div>
+        <div class="sg-row"><span class="sg-label">Placeholder</span><p>Call us on <span data-site="phone"></span> — unconfirmed details are visibly flagged and never linked.</p></div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section section--surface" aria-labelledby="sg-buttons">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">03</span><h2 id="sg-buttons">Buttons &amp; links</h2></div>
+        <div class="stack" style="--stack-gap: var(--space-5)">
+          <div class="cluster"><a class="btn btn--lg" href="/book/">Book Appointment</a><a class="btn" href="/book/">Primary</a><a class="btn btn--secondary" href="/services/">Secondary</a><a class="btn btn--sm" href="/book/">Small</a><button class="btn" disabled>Disabled</button></div>
+          <div class="cluster"><a class="link-arrow" href="/services/">Explore services</a></div>
+          <div class="sg-dark cluster"><a class="btn btn--light" href="/book/">Light</a><a class="btn btn--ghost-light" href="/contact/">Ghost light</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forms -->
+    <section class="section" aria-labelledby="sg-forms">
+      <div class="container container--narrow">
+        <div class="section-head"><span class="eyebrow">04</span><h2 id="sg-forms">Form fields</h2><p class="muted">Demonstration only — not submitted anywhere.</p></div>
+        <form class="stack" style="--stack-gap: var(--space-5)" novalidate>
+          <div class="grid grid--2">
+            <div class="field"><label class="label" for="sg-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="sg-name" autocomplete="name" placeholder="Jane Smith" required></div>
+            <div class="field is-invalid"><label class="label" for="sg-email">Email<span class="req" aria-hidden="true">*</span></label><input class="input" id="sg-email" type="email" value="jane@" aria-invalid="true" aria-describedby="sg-email-err"><span class="field-error" id="sg-email-err">Enter a valid email address.</span></div>
+          </div>
+          <div class="field"><label class="label" for="sg-type">Appointment type</label><select class="select" id="sg-type"><option>Check-up &amp; clean</option><option>Cosmetic consultation</option><option>Emergency concern</option></select></div>
+          <div class="field"><label class="label" for="sg-msg">Message</label><textarea class="textarea" id="sg-msg" aria-describedby="sg-msg-hint"></textarea><span class="hint" id="sg-msg-hint">Please don't include detailed medical information.</span></div>
+          <label class="check"><input type="checkbox"> I agree to be contacted about my request.</label>
+          <div class="notice"><span aria-hidden="true">ⓘ</span><span>Booking requests are confirmed by clinic staff. Submitting a request does not guarantee an appointment time.</span></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="section section--alt" aria-labelledby="sg-cards">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">05</span><h2 id="sg-cards">Cards, badges &amp; tags</h2></div>
+        <div class="grid grid--3">
+          <a class="card card--link" href="/services/general-dentistry/">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <h3 class="h4">Preventive care</h3><p class="muted">Card with icon badge and hover elevation.</p><span class="link-arrow">Learn more</span></a>
+          <div class="card"><span class="tag">New patients</span><h3 class="h4">Static card</h3><p class="muted">Used for information blocks without a link.</p></div>
+          <div class="card"><span class="tag" style="background:var(--color-accent-soft);color:#7a5434">Accent tag</span><h3 class="h4">Spacing</h3>
+            <div class="sg-space"><span style="width:8px;height:8px"></span><span style="width:16px;height:16px"></span><span style="width:24px;height:24px"></span><span style="width:32px;height:32px"></span><span style="width:48px;height:48px"></span><span style="width:64px;height:64px"></span></div>
+            <p class="small muted">4px base · 8 · 16 · 24 · 32 · 48 · 64</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
