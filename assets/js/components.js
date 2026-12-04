@@ -125,7 +125,7 @@
       <p>&copy; ${new Date().getFullYear()} ${ph(S.name)}. All rights reserved.</p>
       <ul role="list">${legal}</ul>
     </div>
-    <p class="footer-disclaimer">Information on this website is general in nature and is not a substitute for a professional dental examination or advice.${placeholdersLeft ? " Highlighted items are placeholders awaiting confirmation by the clinic." : ""}</p>
+    <p class="footer-disclaimer">${S.demoMode === true ? `<strong>Portfolio demo:</strong> ${esc(S.name)} is a fictional clinic. The people, address details, prices and credentials shown are sample content, not a real practice. ` : ""}Information on this website is general in nature and is not a substitute for a professional dental examination or advice.${placeholdersLeft ? " Highlighted items are placeholders awaiting confirmation by the clinic." : ""}</p>
   </div>
 </footer>
 <nav class="sticky-cta" aria-label="Quick actions">
