@@ -266,10 +266,16 @@ em.accent, .accent-italic { font-style: italic; color: var(--color-primary); }
 .menu-toggle svg { width: 20px; height: 20px; }
 
 @media (min-width: 640px) { .header-cta { display: inline-flex; } }
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
   .primary-nav { display: block; }
   .header-actions { margin-left: var(--space-3); }
   .menu-toggle { display: none; }
+}
+/* Small laptops: tighten the nav so the full menu fits beside the logo and CTA */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .header-inner { gap: var(--space-4); }
+  .nav-list { gap: 0; }
+  .nav-link { padding-inline: 0.6rem; }
 }
 @media (min-width: 1280px) { .header-phone { display: inline-flex; } }
 

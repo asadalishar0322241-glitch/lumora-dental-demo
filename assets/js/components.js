@@ -208,7 +208,7 @@
       btn.setAttribute("aria-expanded", String(!open));
       document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
     }));
-    matchMedia("(min-width: 1100px)").addEventListener("change", (e) => { if (e.matches && !drawer.hidden) closeDrawer(); });
+    matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches && !drawer.hidden) closeDrawer(); });
   }
 
   /* ---------- Mount ---------- */
