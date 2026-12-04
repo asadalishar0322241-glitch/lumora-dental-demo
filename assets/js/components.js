@@ -13,7 +13,8 @@
   const isSet = (v) => typeof v === "string" && v.trim() !== "" && !/^\[.*\]$/.test(v.trim());
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ph = (v) => (isSet(v) ? esc(v) : `<span class="is-placeholder" title="Placeholder — client to confirm">${esc(v)}</span>`);
-  const telHref = (v) => "tel:" + v.replace(/[^\d+]/g, "");
+  // Dialable link; a 10-digit number gets the country code from SITE.phoneCountryCode (US default) so it works from abroad
+  const telHref = (v) => { const d = v.replace(/[^\d+]/g, ""); return "tel:" + (d.startsWith("+") ? d : d.length === 10 ? "+" + (S.phoneCountryCode || "1") + d : d); };
   const path = location.pathname.replace(/index\.html$/, "");
   const isCurrent = (href) => href !== "/" && path.startsWith(href);
 
@@ -233,6 +234,9 @@
     if (isSet(S.phone)) { el.href = telHref(S.phone); el.querySelector("[data-phone-text]")?.replaceChildren(S.phone); }
     else el.remove();
   });
+  // Print buttons on the patient forms: <button data-print>
+  document.querySelectorAll("[data-print]").forEach((el) => el.addEventListener("click", () => window.print()));
+
   // Opening hours: <div class="hours" data-site-hours></div>
   document.querySelectorAll("[data-site-hours]").forEach((el) => {
     el.innerHTML = S.hours.map(([d, h]) => `<span>${esc(d)}</span><span>${ph(h)}</span>`).join("");

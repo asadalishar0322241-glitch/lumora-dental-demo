@@ -89,6 +89,7 @@
         if (isNaN(picked)) e.push({ id: "f-date", field: "date", msg: "Enter a valid date." });
         else if (picked < minDate) e.push({ id: "f-date", field: "date", msg: "Choose a date from tomorrow onwards." });
         else if (picked > maxDate) e.push({ id: "f-date", field: "date", msg: "Choose a date within the next 12 months." });
+        else if ((B.closedDays || []).includes(picked.getDay())) e.push({ id: "f-date", field: "date", msg: `We're closed on ${picked.toLocaleDateString("en-US", { weekday: "long" })}s. Please choose another day.` });
       }
       if (!val("time")) e.push({ id: "fs-time", msg: "Choose a preferred time of day." });
       return e;

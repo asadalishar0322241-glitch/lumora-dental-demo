@@ -8,6 +8,7 @@ window.SITE = {
   name: "Lumora Dental Studio",
   tagline: "Thoughtful dentistry for a confident smile",
   phone: "(212) 555-0147",          // e.g. "(555) 123-4567"
+  phoneCountryCode: "1",           // used to build call links: 1 = US/Canada
   email: "hello@lumoradentalstudio.com",
   address: {
     street: "350 Madison Avenue, Suite 1204",
@@ -34,6 +35,7 @@ window.SITE = {
     endpoint: "[BOOKING ENDPOINT URL]",
     externalSchedulerUrl: "[BOOKING URL]",
     responseTime: "within one business day",
+    closedDays: [0],             // days the clinic is closed: 0 = Sunday … 6 = Saturday (keep in step with hours below)
   },             // replace with [BOOKING URL] if an external scheduler is used
   hours: [
     ["Mon – Fri", "8:00 am – 6:00 pm"],
