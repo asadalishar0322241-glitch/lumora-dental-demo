@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /styleguide.html
 Disallow: /dentists/profile-template/
 
-Sitemap: https://www.lumoradentalstudio.com/sitemap.xml
+Sitemap: https://lumora-dental-demo-sigma.vercel.app/sitemap.xml
